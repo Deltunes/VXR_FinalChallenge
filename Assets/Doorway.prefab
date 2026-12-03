@@ -191,7 +191,7 @@ MonoBehaviour:
   handles:
   - {fileID: 6225005068613710718}
   - {fileID: 237847603182245174}
-  minAngle: 0
+  minAngle: -100
   maxAngle: 100
   damping: 1.5
   friction: 10
