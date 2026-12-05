@@ -1377,7 +1377,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 0
+  m_MovementType: 2
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -1497,7 +1497,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 5c4dc4e3ed24d6c4dbd8a3046e75eb17, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2399,7 +2399,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: a3cc1bba83ca30c42938f0dc4f2beed3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
-      objectReference: {fileID: 2100000, guid: 850159add3c046e45a9a730dc481139b, type: 2}
+      objectReference: {fileID: 2100000, guid: 2133bff1b78c8f748bae71cfed72c892, type: 2}
     - target: {fileID: 919132149155446097, guid: a3cc1bba83ca30c42938f0dc4f2beed3, type: 3}
       propertyPath: m_Name
       value: StartRoom
@@ -6629,7 +6629,7 @@ MonoBehaviour:
   portals:
   - {fileID: 627281223}
   - {fileID: 2016967698}
-  resolutionScale: 1
+  resolutionScale: 0.7
   rtFormat: 7
   rtColorSpace: 0
 --- !u!4 &1722093298
@@ -7669,6 +7669,10 @@ PrefabInstance:
       propertyPath: 'm_StartingInteractionOverridesMap.Array.data[0].overrideGroupMembers.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2053704213349162218, guid: 4096da79654db004584f040c7a5eac4d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5c4dc4e3ed24d6c4dbd8a3046e75eb17, type: 2}
     - target: {fileID: 4939596205087785797, guid: 4096da79654db004584f040c7a5eac4d, type: 3}
       propertyPath: m_InteractorSource
       value: 
@@ -7681,6 +7685,10 @@ PrefabInstance:
       propertyPath: 'm_StartingInteractionOverridesMap.Array.data[0].overrideGroupMembers.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5230354727383077242, guid: 4096da79654db004584f040c7a5eac4d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5c4dc4e3ed24d6c4dbd8a3046e75eb17, type: 2}
     - target: {fileID: 6648433502455925116, guid: 4096da79654db004584f040c7a5eac4d, type: 3}
       propertyPath: m_Name
       value: CoolXRRig
