@@ -428,6 +428,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2996350464303748508}
+  - component: {fileID: 876871226109144988}
   m_Layer: 0
   m_Name: Doorway
   m_TagString: Untagged
@@ -451,6 +452,21 @@ Transform:
   - {fileID: 4894416774138174286}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &876871226109144988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7502979147298793937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32c64317a1bab974fbe6d1a5a9ec77b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  doorhinges:
+  - {fileID: 4897373429197224337}
+  - {fileID: 8980742638241550574}
 --- !u!1 &8980742638241550574
 GameObject:
   m_ObjectHideFlags: 0
