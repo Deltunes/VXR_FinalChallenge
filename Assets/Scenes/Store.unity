@@ -10408,9 +10408,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1700000041}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfd5ab2e4ed08ee43a72fa9ac6ee0186, type: 3}
+  m_Script: {fileID: 11500000, guid: 6f6dd7d493f94da78cdf73ee089cbc0c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Portal
+  m_EditorClassIdentifier: Assembly-CSharp::StorePortal
   linkedPortal: {fileID: 0}
   surface: {fileID: 0}
   size: {x: 1.1, y: 2.26}
@@ -11094,9 +11094,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1700000068}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfd5ab2e4ed08ee43a72fa9ac6ee0186, type: 3}
+  m_Script: {fileID: 11500000, guid: 6f6dd7d493f94da78cdf73ee089cbc0c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Portal
+  m_EditorClassIdentifier: Assembly-CSharp::StorePortal
   linkedPortal: {fileID: 1700000043}
   surface: {fileID: 1700000073}
   size: {x: 1.1, y: 2.26}
@@ -11766,9 +11766,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1700000098}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfd5ab2e4ed08ee43a72fa9ac6ee0186, type: 3}
+  m_Script: {fileID: 11500000, guid: 6f6dd7d493f94da78cdf73ee089cbc0c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Portal
+  m_EditorClassIdentifier: Assembly-CSharp::StorePortal
   linkedPortal: {fileID: 1700000043}
   surface: {fileID: 1700000103}
   size: {x: 1.1, y: 2.26}
@@ -12550,9 +12550,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1700000133}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfd5ab2e4ed08ee43a72fa9ac6ee0186, type: 3}
+  m_Script: {fileID: 11500000, guid: 6f6dd7d493f94da78cdf73ee089cbc0c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Portal
+  m_EditorClassIdentifier: Assembly-CSharp::StorePortal
   linkedPortal: {fileID: 1700000043}
   surface: {fileID: 1700000138}
   size: {x: 1.1, y: 2.26}
@@ -13522,9 +13522,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1700000007}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 73429934bf0d0c34aade8d200c58bf75, type: 3}
+  m_Script: {fileID: 11500000, guid: a3fdc5f49fd04db39ed4a40abb12933d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PortalManager
+  m_EditorClassIdentifier: Assembly-CSharp::StorePortalManager
   portalCam: {fileID: 1700000905}
   portals:
   - {fileID: 1700000074}

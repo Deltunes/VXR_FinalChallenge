@@ -12,7 +12,7 @@ using Unity.XR.CoreUtils; // gives us the XROrigin component
 //  - Detects the player's head crossing the doorway and teleports the XR rig.
 public class Portal : MonoBehaviour
 {
-    // Leave the destination's link empty for a one-way doorway.
+    // The portal this one leads to. Set A -> B and B -> A in the inspector.
     public Portal linkedPortal;
 
     // The renderer of the child quad that displays the portal view.
@@ -22,9 +22,6 @@ public class Portal : MonoBehaviour
     // Used so we only teleport when the head passes through the opening, not the wall beside it.
     public Vector2 size = new Vector2(1f, 2f);
 
-    [SerializeField] Transform doorHinge;
-    Quaternion closedRotation;
-
     // The textures holding what the left and right eye see through this doorway.
     // PortalManager creates and fills these; HideInInspector keeps them out of the inspector.
     [HideInInspector] public RenderTexture leftRT, rightRT;
@@ -33,30 +30,20 @@ public class Portal : MonoBehaviour
     Transform rig;    // the XR Origin; this is what we move to teleport the player
     float lastSide;   // which side of the doorway the head was on last frame (+1 front, -1 behind)
 
-    void Awake()
+    void Start()
     {
-        if (doorHinge != null) closedRotation = doorHinge.localRotation;
-    }
-
-    void OnDestroy()
-    {
-        if (leftRT != null) Destroy(leftRT);
-        if (rightRT != null) Destroy(rightRT);
-    }
-
-    bool FindPlayer()
-    {
-        if (head != null && rig != null) return true;
+        // Find the XR Origin in the scene and remember the rig and head transforms.
         var origin = FindFirstObjectByType<XROrigin>();
-        if (origin == null || origin.Camera == null) return false;
         rig = origin.transform;
         head = origin.Camera.transform;
+
+        // Record which side of the doorway the head starts on.
         lastSide = Side();
-        return true;
     }
 
-    // Signed distance from the doorway plane.
-    float Side() => Vector3.Dot(head.position - transform.position, transform.forward);
+    // Returns +1 if the head is in front of the doorway (the side it faces), -1 if behind.
+    // Dot product of "door -> head" with the door's forward direction tells us the side.
+    float Side() => Mathf.Sign(Vector3.Dot(head.position - transform.position, transform.forward));
 
     // True if the head is within the doorway's width and height (ignoring depth).
     bool InsideDoorway()
@@ -69,13 +56,11 @@ public class Portal : MonoBehaviour
 
     void Update()
     {
-        if (linkedPortal == null || !FindPlayer()) return;
         float s = Side();
 
         // Teleport only if the head went from the front side to the back side this frame
         // AND it did so through the doorway opening.
-        if (lastSide >= 0 && s < 0 && InsideDoorway() &&
-            (doorHinge == null || Quaternion.Angle(closedRotation, doorHinge.localRotation) >= 25f))
+        if (lastSide > 0 && s < 0 && InsideDoorway())
             Teleport();
         else
             lastSide = s; // otherwise just remember the current side for next frame
@@ -102,7 +87,7 @@ public class Portal : MonoBehaviour
 
         // Reset the side tracking on both portals so we don't immediately detect a crossing
         // and teleport the player straight back.
-        if (linkedPortal.FindPlayer()) linkedPortal.lastSide = linkedPortal.Side();
+        linkedPortal.lastSide = linkedPortal.Side();
         lastSide = Side();
     }
 }
