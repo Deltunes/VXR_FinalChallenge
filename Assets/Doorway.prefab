@@ -469,6 +469,7 @@ MonoBehaviour:
   - {fileID: 4897373429197224337}
   - {fileID: 8980742638241550574}
   LockByDefault: 0
+  unlockSound: {fileID: 3052150513722329417}
 --- !u!82 &3052150513722329417
 AudioSource:
   m_ObjectHideFlags: 0
