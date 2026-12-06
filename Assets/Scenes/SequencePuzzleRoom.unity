@@ -1664,6 +1664,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3340497157058813089, guid: ef8b190e7273acf48893caa2b54073bc, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c37772fd5d0786b459d2b9c270ac78bb, type: 2}
+    - target: {fileID: 3340497157058813089, guid: ef8b190e7273acf48893caa2b54073bc, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 85809eb88f6b972499e9c2b94eb757fb, type: 2}
     - target: {fileID: 3719379026172934892, guid: ef8b190e7273acf48893caa2b54073bc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.86198
@@ -1708,6 +1716,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: DoorsRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 6252108889731973348, guid: ef8b190e7273acf48893caa2b54073bc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4c6063a5f445a654c9e67ff339d7836f, type: 2}
+    - target: {fileID: 6252108889731973348, guid: ef8b190e7273acf48893caa2b54073bc, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 85809eb88f6b972499e9c2b94eb757fb, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
