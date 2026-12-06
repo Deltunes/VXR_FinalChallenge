@@ -32,24 +32,30 @@ public class PortalManager : MonoBehaviour
 
         // Ignore every camera except the player's. This also prevents infinite recursion,
         // because rendering the portal camera below triggers this same event.
-        if (cam != mainCam) return;
+        if (cam != mainCam || portalCam == null) return;
 
         foreach (var p in portals)
         {
             // Skip portals with no link, or that the player can't currently see.
-            if (p.linkedPortal == null || !IsVisible(cam, p)) continue;
+            if (p == null || p.linkedPortal == null || p.surface == null ||
+                Vector3.Dot(cam.transform.position - p.transform.position, p.transform.forward) <= 0 ||
+                !IsVisible(cam, p)) continue;
 
-            EnsureRTs(p); // create the textures the first time they're needed
+            EnsureRTs(cam, p);
 
             // Render the view separately for each eye so parallax and depth are correct.
             RenderEye(cam, p, Camera.StereoscopicEye.Left,  p.leftRT);
-            RenderEye(cam, p, Camera.StereoscopicEye.Right, p.rightRT);
+            if (cam.stereoEnabled)
+                RenderEye(cam, p, Camera.StereoscopicEye.Right, p.rightRT);
         }
     }
 
     // Is the doorway inside either eye's view frustum? If not, don't waste time rendering it.
     bool IsVisible(Camera cam, Portal p)
     {
+        if (!cam.stereoEnabled)
+            return GeometryUtility.TestPlanesAABB(GeometryUtility.CalculateFrustumPlanes(cam), p.surface.bounds);
+
         foreach (var eye in new[] { Camera.StereoscopicEye.Left, Camera.StereoscopicEye.Right })
         {
             // Projection * view = the matrix that defines what this eye can see.
@@ -63,23 +69,22 @@ public class PortalManager : MonoBehaviour
         return false;
     }
 
-    // Create the left/right RenderTextures for a portal if they don't exist yet.
-    // Add these two fields at the top of the class, next to resolutionScale:
-
-    void EnsureRTs(Portal p)
+    void EnsureRTs(Camera cam, Portal p)
     {
         if (p.leftRT != null) return;
 
-        int w = Mathf.RoundToInt(XRSettings.eyeTextureWidth * resolutionScale);
-        int h = Mathf.RoundToInt(XRSettings.eyeTextureHeight * resolutionScale);
+        int w = Mathf.Max(1, Mathf.RoundToInt((cam.stereoEnabled ? XRSettings.eyeTextureWidth : cam.pixelWidth) * resolutionScale));
+        int h = Mathf.Max(1, Mathf.RoundToInt((cam.stereoEnabled ? XRSettings.eyeTextureHeight : cam.pixelHeight) * resolutionScale));
 
         // Format and color space now come from the inspector so you can try combinations.
         p.leftRT = new RenderTexture(w, h, 24, rtFormat, rtColorSpace);
-        p.rightRT = new RenderTexture(w, h, 24, rtFormat, rtColorSpace);
+        if (cam.stereoEnabled) p.rightRT = new RenderTexture(w, h, 24, rtFormat, rtColorSpace);
 
-        var mat = p.surface.material;
-        mat.SetTexture("_LeftTex", p.leftRT);
-        mat.SetTexture("_RightTex", p.rightRT);
+        var properties = new MaterialPropertyBlock();
+        p.surface.GetPropertyBlock(properties);
+        properties.SetTexture("_LeftTex", p.leftRT);
+        properties.SetTexture("_RightTex", p.rightRT != null ? p.rightRT : p.leftRT);
+        p.surface.SetPropertyBlock(properties);
     }
 
     // Render the view through 'entry' for ONE eye into 'rt'.
@@ -90,8 +95,8 @@ public class PortalManager : MonoBehaviour
         Transform en = entry.transform;
         Transform ex = entry.linkedPortal.transform;
 
-        Matrix4x4 view = main.GetStereoViewMatrix(eye);
-        Matrix4x4 proj = main.GetStereoProjectionMatrix(eye);
+        Matrix4x4 view = main.stereoEnabled ? main.GetStereoViewMatrix(eye) : main.worldToCameraMatrix;
+        Matrix4x4 proj = main.stereoEnabled ? main.GetStereoProjectionMatrix(eye) : main.projectionMatrix;
 
         Matrix4x4 m = ex.localToWorldMatrix
                     * Matrix4x4.Rotate(Quaternion.Euler(0, 180, 0))
