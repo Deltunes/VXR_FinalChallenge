@@ -3,6 +3,16 @@ using UnityEngine;
 public class DoorLock : MonoBehaviour
 {
     [SerializeField] GameObject[] doorhinges;
+    [SerializeField] bool LockByDefault;
+    [SerializeField] AudioSource unlockSound;
+
+    private void Start()
+    {
+        if (LockByDefault)
+        {
+            LockDoor();
+        }
+    }
 
     public void LockDoor()
     {
@@ -17,6 +27,7 @@ public class DoorLock : MonoBehaviour
         foreach (GameObject hinge in doorhinges)
         {
             hinge.SetActive(true);
+            unlockSound.Play();
         }
     }
 }
