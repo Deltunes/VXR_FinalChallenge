@@ -37,6 +37,7 @@ public class PortalManager : MonoBehaviour
         foreach (var p in portals)
         {
             // Skip portals with no link, or that the player can't currently see.
+            if (!p.isActiveAndEnabled) continue;
             if (p.linkedPortal == null || !IsVisible(cam, p)) continue;
 
             EnsureRTs(p); // create the textures the first time they're needed
@@ -46,6 +47,7 @@ public class PortalManager : MonoBehaviour
             RenderEye(cam, p, Camera.StereoscopicEye.Right, p.rightRT);
         }
     }
+
 
     // Is the doorway inside either eye's view frustum? If not, don't waste time rendering it.
     bool IsVisible(Camera cam, Portal p)

@@ -41,6 +41,11 @@ public class Portal : MonoBehaviour
         lastSide = Side();
     }
 
+    void OnEnable()
+    {
+        if (head != null) lastSide = Side();   // head is set in Start; skip on the very first enable
+    }
+
     // Returns +1 if the head is in front of the doorway (the side it faces), -1 if behind.
     // Dot product of "door -> head" with the door's forward direction tells us the side.
     float Side() => Mathf.Sign(Vector3.Dot(head.position - transform.position, transform.forward));
