@@ -49,6 +49,32 @@ public class VRHingeDoor : MonoBehaviour
     float _grabDoorAngle;
     float _logTimer;
 
+    public float OpenAngle => Mathf.Abs(_angle);
+    public bool IsHeld => _interactor != null;
+
+    public void StopSwing()
+    {
+        _angularVelocity = 0f;
+    }
+
+    public void CloseStep(float degrees)
+    {
+        if (IsHeld) return;
+
+        StopSwing();
+        _angle = Mathf.MoveTowards(_angle, 0f, degrees);
+        ApplyAngle();
+    }
+
+    public void ResetClosed()
+    {
+        _interactor = null;
+        _activeHandle = null;
+        StopSwing();
+        _angle = 0f;
+        ApplyAngle();
+    }
+
     void Log(string msg)
     {
         if (debugLogs) Debug.Log("[Door] " + msg, this);
@@ -182,8 +208,10 @@ public class VRHingeDoor : MonoBehaviour
             FreeSwing(dt);
         }
 
-        transform.localRotation = _restLocalRotation * Quaternion.Euler(0f, _angle, 0f);
+        ApplyAngle();
     }
+
+    void ApplyAngle() => transform.localRotation = _restLocalRotation * Quaternion.Euler(0f, _angle, 0f);
 
     void FollowHand(float dt)
     {

@@ -24,6 +24,14 @@ public class StorePortal : MonoBehaviour
 
     [SerializeField] Transform doorHinge;
     Quaternion closedRotation;
+    VRHingeDoor door;
+    float previousOpenAngle;
+
+    const float VisibleOpeningAngle = 0.25f;
+    const float PlayerClearance = 0.25f;
+
+    public bool IsOpen => door != null && door.OpenAngle >= VisibleOpeningAngle;
+    public event System.Action PlayerTeleported;
 
     // The textures holding what the left and right eye see through this doorway.
     // StorePortalManager creates and fills these; HideInInspector keeps them out of the inspector.
@@ -35,7 +43,51 @@ public class StorePortal : MonoBehaviour
 
     void Awake()
     {
-        if (doorHinge != null) closedRotation = doorHinge.localRotation;
+        if (doorHinge == null) return;
+
+        closedRotation = doorHinge.localRotation;
+        door = doorHinge.GetComponent<VRHingeDoor>();
+    }
+
+    public bool SampleOpening()
+    {
+        if (door == null) return false;
+
+        float angle = door.OpenAngle;
+        bool startedOpening = angle >= VisibleOpeningAngle &&
+            (previousOpenAngle < VisibleOpeningAngle || (door.IsHeld && angle > previousOpenAngle + 0.01f));
+        previousOpenAngle = angle;
+        return startedOpening;
+    }
+
+    public void CloseWhenClear(float degrees)
+    {
+        if (door == null || door.OpenAngle == 0f || door.IsHeld) return;
+
+        door.StopSwing();
+        if (!FindPlayer()) return;
+
+        // Use a conservative horizontal radius around the hinge to cover the door's swing.
+        // Ignore head height so crouching in the doorway also keeps it open.
+        Vector3 hinge = doorHinge.position;
+        Vector3 halfWidth = transform.TransformVector(Vector3.right * (size.x * 0.5f));
+        Vector3 center = transform.position - hinge;
+        center.y = 0f;
+        halfWidth.y = 0f;
+        float radius = Mathf.Max((center + halfWidth).magnitude, (center - halfWidth).magnitude) + PlayerClearance;
+        Vector3 playerOffset = head.position - hinge;
+        playerOffset.y = 0f;
+        if (playerOffset.sqrMagnitude <= radius * radius) return;
+
+        door.CloseStep(degrees);
+        previousOpenAngle = door.OpenAngle;
+    }
+
+    public void ResetDoorAfterTeleport()
+    {
+        if (door != null) door.ResetClosed();
+        previousOpenAngle = 0f;
+        if (FindPlayer()) lastSide = Side();
     }
 
     void OnDestroy()
@@ -104,5 +156,6 @@ public class StorePortal : MonoBehaviour
         // and teleport the player straight back.
         if (linkedPortal.FindPlayer()) linkedPortal.lastSide = linkedPortal.Side();
         lastSide = Side();
+        PlayerTeleported?.Invoke();
     }
 }

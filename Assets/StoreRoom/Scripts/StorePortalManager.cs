@@ -5,7 +5,7 @@ using UnityEngine.XR;
 
 // StorePortalManager.cs
 // ONE instance in the scene. Every frame, just before the VR camera renders,
-// it renders what each visible doorway should show (once per eye) into that doorway's textures.
+// it renders the active doorway's view (once per eye) into that doorway's textures.
 public class StorePortalManager : MonoBehaviour
 {
     public Camera portalCam;   // the single shared, disabled camera used to render portal views
@@ -15,70 +15,111 @@ public class StorePortalManager : MonoBehaviour
     [Range(0.3f, 1f)] public float resolutionScale = 0.7f;
 
     Camera mainCam; // the player's VR camera
+    StorePortal activePortal;
+    int lastRenderedFrame = -1;
+    readonly Plane[] frustumPlanes = new Plane[6];
+
+    const float DoorCloseSpeed = 90f;
 
     public RenderTextureFormat rtFormat = RenderTextureFormat.Default;
     public RenderTextureReadWrite rtColorSpace = RenderTextureReadWrite.Default;
 
-    // Subscribe/unsubscribe to the "a camera is about to render" event.
-    // Always pair these: it's a static event, so forgetting to unsubscribe causes errors.
-    void OnEnable()  => RenderPipelineManager.beginCameraRendering += OnBeginCamera;
-    void OnDisable() => RenderPipelineManager.beginCameraRendering -= OnBeginCamera;
+    void OnEnable()
+    {
+        RenderPipelineManager.beginCameraRendering += OnBeginCamera;
+        foreach (var portal in portals)
+            if (portal != null) portal.PlayerTeleported += ResetReturnDoors;
+    }
+
+    void OnDisable()
+    {
+        RenderPipelineManager.beginCameraRendering -= OnBeginCamera;
+        foreach (var portal in portals)
+            if (portal != null) portal.PlayerTeleported -= ResetReturnDoors;
+    }
+
+    void LateUpdate()
+    {
+        // Sample after the hinges have processed controller input for this frame.
+        foreach (var portal in portals)
+        {
+            if (portal != null && portal.isActiveAndEnabled && portal.linkedPortal != null &&
+                portal.surface != null && portal.SampleOpening())
+                activePortal = portal;
+        }
+
+        if (activePortal != null && !activePortal.IsOpen) activePortal = null;
+
+        foreach (var portal in portals)
+        {
+            if (portal != null && portal.isActiveAndEnabled && portal != activePortal)
+                portal.CloseWhenClear(DoorCloseSpeed * Time.deltaTime);
+        }
+    }
+
+    void ResetReturnDoors()
+    {
+        activePortal = null;
+        foreach (var portal in portals)
+            if (portal != null) portal.ResetDoorAfterTeleport();
+    }
 
     // Called by Unity right before ANY camera renders.
     void OnBeginCamera(ScriptableRenderContext ctx, Camera cam)
     {
         // Find the VR camera once (it's tagged MainCamera).
-        if (mainCam == null) mainCam = Camera.main;
+        if (mainCam == null || !mainCam.isActiveAndEnabled) mainCam = Camera.main;
 
         // Ignore every camera except the player's. This also prevents infinite recursion,
         // because rendering the portal camera below triggers this same event.
         if (cam != mainCam || portalCam == null) return;
 
-        foreach (var p in portals)
-        {
-            // Skip portals with no link, or that the player can't currently see.
-            if (p == null || p.linkedPortal == null || p.surface == null ||
-                Vector3.Dot(cam.transform.position - p.transform.position, p.transform.forward) <= 0 ||
-                !IsVisible(cam, p)) continue;
+        var p = activePortal;
+        if (lastRenderedFrame == Time.frameCount || p == null || !p.isActiveAndEnabled || !p.IsOpen ||
+            p.linkedPortal == null || p.surface == null || !p.surface.enabled ||
+            Vector3.Dot(cam.transform.position - p.transform.position, p.transform.forward) <= 0 ||
+            !IsVisible(cam, p)) return;
 
-            EnsureRTs(cam, p);
+        lastRenderedFrame = Time.frameCount;
+        EnsureRTs(cam, p);
 
-            // Render the view separately for each eye so parallax and depth are correct.
-            RenderEye(cam, p, Camera.StereoscopicEye.Left,  p.leftRT);
-            if (cam.stereoEnabled)
-                RenderEye(cam, p, Camera.StereoscopicEye.Right, p.rightRT);
-        }
+        // Leave the other portals' textures untouched while their doors close.
+        RenderEye(cam, p, Camera.StereoscopicEye.Left, p.leftRT);
+        if (cam.stereoEnabled)
+            RenderEye(cam, p, Camera.StereoscopicEye.Right, p.rightRT);
     }
 
     // Is the doorway inside either eye's view frustum? If not, don't waste time rendering it.
     bool IsVisible(Camera cam, StorePortal p)
     {
+        Bounds bounds = p.surface.bounds;
         if (!cam.stereoEnabled)
-            return GeometryUtility.TestPlanesAABB(GeometryUtility.CalculateFrustumPlanes(cam), p.surface.bounds);
-
-        foreach (var eye in new[] { Camera.StereoscopicEye.Left, Camera.StereoscopicEye.Right })
         {
-            // Projection * view = the matrix that defines what this eye can see.
-            // CalculateFrustumPlanes turns that into six planes forming the view volume.
-            var planes = GeometryUtility.CalculateFrustumPlanes(
-                cam.GetStereoProjectionMatrix(eye) * cam.GetStereoViewMatrix(eye));
-
-            // Does the doorway's bounding box overlap that volume?
-            if (GeometryUtility.TestPlanesAABB(planes, p.surface.bounds)) return true;
+            GeometryUtility.CalculateFrustumPlanes(cam, frustumPlanes);
+            return GeometryUtility.TestPlanesAABB(frustumPlanes, bounds);
         }
-        return false;
+
+        return IsVisibleToEye(cam, bounds, Camera.StereoscopicEye.Left) ||
+               IsVisibleToEye(cam, bounds, Camera.StereoscopicEye.Right);
+    }
+
+    bool IsVisibleToEye(Camera cam, Bounds bounds, Camera.StereoscopicEye eye)
+    {
+        GeometryUtility.CalculateFrustumPlanes(
+            cam.GetStereoProjectionMatrix(eye) * cam.GetStereoViewMatrix(eye), frustumPlanes);
+        return GeometryUtility.TestPlanesAABB(frustumPlanes, bounds);
     }
 
     void EnsureRTs(Camera cam, StorePortal p)
     {
-        if (p.leftRT != null) return;
+        if (p.leftRT != null && (!cam.stereoEnabled || p.rightRT != null)) return;
 
         int w = Mathf.Max(1, Mathf.RoundToInt((cam.stereoEnabled ? XRSettings.eyeTextureWidth : cam.pixelWidth) * resolutionScale));
         int h = Mathf.Max(1, Mathf.RoundToInt((cam.stereoEnabled ? XRSettings.eyeTextureHeight : cam.pixelHeight) * resolutionScale));
 
         // Format and color space now come from the inspector so you can try combinations.
-        p.leftRT = new RenderTexture(w, h, 24, rtFormat, rtColorSpace);
-        if (cam.stereoEnabled) p.rightRT = new RenderTexture(w, h, 24, rtFormat, rtColorSpace);
+        if (p.leftRT == null) p.leftRT = new RenderTexture(w, h, 24, rtFormat, rtColorSpace);
+        if (cam.stereoEnabled && p.rightRT == null) p.rightRT = new RenderTexture(w, h, 24, rtFormat, rtColorSpace);
 
         var properties = new MaterialPropertyBlock();
         p.surface.GetPropertyBlock(properties);
