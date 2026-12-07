@@ -7,7 +7,7 @@ public class PuzzleManager : MonoBehaviour
     public int puzzleNumber;
 
     public PuzzleProg progression;
-    public DoorController door;
+    public DoorLock door;
 
     // Buttons required to solve this puzzle
     public string[] requiredButtons;
@@ -24,6 +24,8 @@ public class PuzzleManager : MonoBehaviour
     {
         puzzleActive = true;
         puzzleSolved = false;
+
+        pressedButtons.Clear();
 
         Debug.Log("Puzzle " + puzzleNumber + " activated!");
     }
@@ -70,10 +72,10 @@ public class PuzzleManager : MonoBehaviour
         Debug.Log("Puzzle " + puzzleNumber + " solved!");
 
         // Open the door
-        door.OpenDoor();
-
-        // Record puzzle completion
-        progression.CompletePuzzle(puzzleNumber);
+        if (door != null)
+        {
+            door.UnlockDoor();
+        }
 
         // Give the player time to see the pressed buttons
         yield return new WaitForSeconds(1.5f);
@@ -89,5 +91,11 @@ public class PuzzleManager : MonoBehaviour
 
         // Clear temporary button tracking
         pressedButtons.Clear();
+
+        // Record completion and activate the next puzzle
+        if (progression != null)
+        {
+            progression.CompletePuzzle(puzzleNumber);
+        }
     }
 }
