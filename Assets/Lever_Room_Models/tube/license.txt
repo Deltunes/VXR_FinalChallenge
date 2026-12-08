@@ -1,0 +1,11 @@
+Model Information:
+* title:	Tube
+* source:	https://sketchfab.com/3d-models/tube-55ba404c75db4126860810fbf702e279
+* author:	Hurricane (https://sketchfab.com/pavelsmith15)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Tube" (https://sketchfab.com/3d-models/tube-55ba404c75db4126860810fbf702e279) by Hurricane (https://sketchfab.com/pavelsmith15) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

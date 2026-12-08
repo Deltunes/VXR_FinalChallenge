@@ -1,0 +1,804 @@
+{
+  "accessors": [
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 6890,
+      "max": [
+        0.9533200263977051,
+        1.5248700380325317,
+        0.06339000165462494
+      ],
+      "min": [
+        -1.6083099842071533,
+        -0.08799000084400177,
+        -0.00011999999696854502
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 82680,
+      "componentType": 5126,
+      "count": 6890,
+      "max": [
+        0.9916968941688538,
+        0.9901341199874878,
+        1.0
+      ],
+      "min": [
+        -0.996692955493927,
+        -0.9901298880577087,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 6890,
+      "max": [
+        1.0,
+        0.9996447563171387,
+        0.9993783831596375,
+        1.0
+      ],
+      "min": [
+        -0.996305525302887,
+        -1.0,
+        -0.9864286184310913,
+        -1.0
+      ],
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 6890,
+      "max": [
+        0.9872300028800964,
+        0.9740599989891052
+      ],
+      "min": [
+        0.006289999932050705,
+        0.385670006275177
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 21216,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 165360,
+      "componentType": 5126,
+      "count": 160,
+      "max": [
+        0.7853999733924866,
+        1.0141299962997437,
+        21.535110473632813
+      ],
+      "min": [
+        -0.7852699756622314,
+        -7.393089771270752,
+        0.00788000039756298
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 167280,
+      "componentType": 5126,
+      "count": 160,
+      "max": [
+        1.0,
+        0.9930362105369568,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -0.9262270331382751,
+        -0.28057965636253357
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 55120,
+      "componentType": 5126,
+      "count": 160,
+      "max": [
+        0.9950500130653381,
+        0.9899299740791321
+      ],
+      "min": [
+        0.0029299999587237835,
+        0.687969982624054
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 84864,
+      "componentType": 5125,
+      "count": 240,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 169200,
+      "componentType": 5126,
+      "count": 16,
+      "max": [
+        1.0,
+        0.03034999966621399,
+        1.0194799900054932
+      ],
+      "min": [
+        -1.0,
+        -0.03034999966621399,
+        -0.9805200099945068
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 169392,
+      "componentType": 5126,
+      "count": 16,
+      "max": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        0.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 56400,
+      "componentType": 5126,
+      "count": 16,
+      "max": [
+        1.0001499652862549,
+        1.0250200033187866
+      ],
+      "min": [
+        -0.024709999561309814,
+        -0.025040000677108765
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 85824,
+      "componentType": 5125,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 169584,
+      "componentType": 5126,
+      "count": 8,
+      "max": [
+        1.0,
+        0.03034999966621399,
+        1.0194799900054932
+      ],
+      "min": [
+        -1.0,
+        -0.03034999966621399,
+        -0.9805200099945068
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 169680,
+      "componentType": 5126,
+      "count": 8,
+      "max": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "min": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "byteOffset": 110240,
+      "componentType": 5126,
+      "count": 8,
+      "max": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 56528,
+      "componentType": 5126,
+      "count": 8,
+      "max": [
+        1.0045000314712524,
+        0.9975900053977966
+      ],
+      "min": [
+        0.0044999998062849045,
+        -0.002409999957308173
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 85920,
+      "componentType": 5125,
+      "count": 12,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 169776,
+      "componentType": 5126,
+      "count": 1920,
+      "max": [
+        0.7853999733924866,
+        1.0141299962997437,
+        21.535120010375977
+      ],
+      "min": [
+        -145.1402587890625,
+        -7.393089771270752,
+        0.00788000039756298
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 192816,
+      "componentType": 5126,
+      "count": 1920,
+      "max": [
+        1.0,
+        0.9930362105369568,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -0.9262270331382751,
+        -0.2805803120136261
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 56592,
+      "componentType": 5126,
+      "count": 1920,
+      "max": [
+        0.9950500130653381,
+        0.9899299740791321
+      ],
+      "min": [
+        0.0029299999587237835,
+        0.687969982624054
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 85968,
+      "componentType": 5125,
+      "count": 2880,
+      "type": "SCALAR"
+    }
+  ],
+  "asset": {
+    "extras": {
+      "author": "Sazem (https://sketchfab.com/sazem)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/wrenches-and-shelf-2e942f21a0ba428e879c3a2178d29cee",
+      "title": "Wrenches and shelf"
+    },
+    "generator": "Sketchfab-14.56.0",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 97488,
+      "name": "floatBufferViews",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 71952,
+      "byteOffset": 97488,
+      "byteStride": 8,
+      "name": "floatBufferViews",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 215856,
+      "byteOffset": 169440,
+      "byteStride": 12,
+      "name": "floatBufferViews",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 110368,
+      "byteOffset": 385296,
+      "byteStride": 16,
+      "name": "floatBufferViews",
+      "target": 34962
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 495664,
+      "uri": "scene.bin"
+    }
+  ],
+  "extensionsUsed": [
+    "KHR_materials_specular"
+  ],
+  "images": [
+    {
+      "uri": "textures/MetalHanger_0_specularf0.png"
+    },
+    {
+      "uri": "textures/ToolWallSides_baseColor.png"
+    },
+    {
+      "uri": "textures/ToolWallSides_metallicRoughness.png"
+    },
+    {
+      "uri": "textures/ToolWallSides_specularf0.png"
+    },
+    {
+      "uri": "textures/ToolWallFronts_normal.png"
+    },
+    {
+      "uri": "textures/WrenchMaterial_metallicRoughness.png"
+    },
+    {
+      "uri": "textures/WrenchMaterial_normal.png"
+    }
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularColorFactor": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "specularFactor": 1.0,
+          "specularTexture": {
+            "index": 0
+          }
+        }
+      },
+      "name": "MetalHanger_0",
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.6
+      }
+    },
+    {
+      "doubleSided": true,
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularColorFactor": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "specularFactor": 1.0,
+          "specularTexture": {
+            "index": 0
+          }
+        }
+      },
+      "name": "MetalHanger",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9700679790705267,
+          0.9700679790705267,
+          0.9700679790705267,
+          1.0
+        ],
+        "roughnessFactor": 0.47
+      }
+    },
+    {
+      "doubleSided": true,
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularColorFactor": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "specularFactor": 1.0,
+          "specularTexture": {
+            "index": 3
+          }
+        }
+      },
+      "name": "ToolWallSides",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        },
+        "roughnessFactor": 0.6
+      }
+    },
+    {
+      "doubleSided": true,
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularColorFactor": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "specularFactor": 1.0,
+          "specularTexture": {
+            "index": 3
+          }
+        }
+      },
+      "name": "ToolWallFronts",
+      "normalTexture": {
+        "index": 4
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        },
+        "roughnessFactor": 0.6
+      }
+    },
+    {
+      "doubleSided": true,
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularColorFactor": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "specularFactor": 0.0
+        }
+      },
+      "name": "WrenchMaterial",
+      "normalTexture": {
+        "index": 6
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.855605185835103,
+          0.8385442866516191,
+          0.8385442866516191,
+          1.0
+        ],
+        "metallicFactor": 0.73,
+        "metallicRoughnessTexture": {
+          "index": 5
+        },
+        "roughnessFactor": 0.96
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Wrench_Mesh.012_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 0,
+            "TANGENT": 2,
+            "TEXCOORD_0": 3
+          },
+          "indices": 4,
+          "material": 4,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "MetalHanger_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 6,
+            "POSITION": 5,
+            "TEXCOORD_0": 7
+          },
+          "indices": 8,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "ToolWallMesh_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 10,
+            "POSITION": 9,
+            "TEXCOORD_0": 11
+          },
+          "indices": 12,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "ToolWallMesh_1",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 14,
+            "POSITION": 13,
+            "TANGENT": 15,
+            "TEXCOORD_0": 16
+          },
+          "indices": 17,
+          "material": 3,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "MetalHanger.012_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 19,
+            "POSITION": 18,
+            "TEXCOORD_0": 20
+          },
+          "indices": 21,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-16,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        2.220446049250313e-16,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "Sketchfab_model"
+    },
+    {
+      "children": [
+        2,
+        4,
+        6,
+        9
+      ],
+      "name": "Root"
+    },
+    {
+      "children": [
+        3
+      ],
+      "matrix": [
+        1.9018199999999996,
+        0.0,
+        -0.045510000000000016,
+        0.0,
+        -0.045510000000000016,
+        0.0,
+        -1.9018199999999996,
+        0.0,
+        0.0,
+        1.9023599999999998,
+        0.0,
+        0.0,
+        0.79431,
+        0.75851,
+        2.21891,
+        1.0
+      ],
+      "name": "Wrench_Mesh.012"
+    },
+    {
+      "mesh": 0,
+      "name": "Wrench_Mesh.012_0"
+    },
+    {
+      "children": [
+        5
+      ],
+      "matrix": [
+        0.028670000000000005,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.028670000000000005,
+        0.0,
+        0.0,
+        -0.007320000000000002,
+        0.0,
+        0.0,
+        -2.19894,
+        0.8783000000000001,
+        2.3196099999999995,
+        1.0
+      ],
+      "name": "MetalHanger"
+    },
+    {
+      "mesh": 1,
+      "name": "MetalHanger_0"
+    },
+    {
+      "children": [
+        7,
+        8
+      ],
+      "matrix": [
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.026720000000000004,
+        0.97005,
+        0.025450000000000007,
+        1.0
+      ],
+      "name": "ToolWallMesh"
+    },
+    {
+      "mesh": 2,
+      "name": "ToolWallMesh_0"
+    },
+    {
+      "mesh": 3,
+      "name": "ToolWallMesh_1"
+    },
+    {
+      "children": [
+        10
+      ],
+      "matrix": [
+        0.028670000000000005,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.028670000000000005,
+        0.0,
+        0.0,
+        -0.007320000000000002,
+        0.0,
+        0.0,
+        2.3126899999999995,
+        0.8783000000000001,
+        2.3196099999999995,
+        1.0
+      ],
+      "name": "MetalHanger.012"
+    },
+    {
+      "mesh": 4,
+      "name": "MetalHanger.012_0"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 3
+    },
+    {
+      "sampler": 0,
+      "source": 4
+    },
+    {
+      "sampler": 0,
+      "source": 5
+    },
+    {
+      "sampler": 0,
+      "source": 6
+    }
+  ]
+}
