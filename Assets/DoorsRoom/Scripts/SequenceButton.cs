@@ -28,6 +28,8 @@ public class SequenceButton : MonoBehaviour
 
     private bool hasEmissionProperty;
 
+    [SerializeField] AudioSource buttonSound;
+
     private void Start()
     {
         originalPosition = transform.localPosition;
@@ -77,6 +79,7 @@ public class SequenceButton : MonoBehaviour
 
             // Turn on emission
             SetEmission(true);
+            buttonSound.Play();
 
             Debug.Log("Button " + buttonID + " activated!");
         }
