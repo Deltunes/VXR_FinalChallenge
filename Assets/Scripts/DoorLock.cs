@@ -5,6 +5,7 @@ public class DoorLock : MonoBehaviour
     [SerializeField] GameObject[] doorhinges;
     [SerializeField] bool LockByDefault;
     [SerializeField] AudioSource unlockSound;
+    public bool locked;
 
     private void Start()
     {
@@ -18,6 +19,7 @@ public class DoorLock : MonoBehaviour
     {
         foreach (GameObject hinge in doorhinges)
         {
+            locked = true;
             hinge.SetActive(false);
         }
     }
@@ -26,6 +28,7 @@ public class DoorLock : MonoBehaviour
     {
         foreach (GameObject hinge in doorhinges)
         {
+            locked = false;
             hinge.SetActive(true);
             unlockSound.Play();
         }

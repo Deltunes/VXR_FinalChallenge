@@ -198,7 +198,7 @@ MonoBehaviour:
   bounce: 0.1
   velocitySmoothing: 25
   minHandDistance: 0
-  debugLogs: 1
+  debugLogs: 0
   holdLogInterval: 0.25
 --- !u!1 &4897373429197224337
 GameObject:
