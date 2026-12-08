@@ -797,6 +797,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 500229212173506467, guid: a6ba138fbf277e24e935f9ab6caf2321, type: 3}
   m_PrefabInstance: {fileID: 139741809}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &158735431
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 158735432}
+  - component: {fileID: 158735433}
+  m_Layer: 0
+  m_Name: FlashlightPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &158735432
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 158735431}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11.104, y: 1.687328, z: -1.2689999}
+  m_LocalScale: {x: 1.2000004, y: 1.2000005, z: 1.2000004}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &158735433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 158735431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83c4807be9de4b8488ebdda9fd42ac2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  mainCamera: {fileID: 1983810692}
+  rig: {fileID: 518579858}
+  offset: {x: 0.25, y: 0, z: 0.1}
+  waistHeightFraction: 0.55
+  yawSmoothing: 6
 --- !u!1001 &160017435
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4207,6 +4256,7 @@ GameObject:
   - component: {fileID: 471137131}
   - component: {fileID: 471137132}
   - component: {fileID: 471137133}
+  - component: {fileID: 471137134}
   m_Layer: 8
   m_Name: Flashlight
   m_TagString: Untagged
@@ -4307,10 +4357,34 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 471137134}
+        m_TargetAssemblyTypeName: FlashlightOnWaist, Assembly-CSharp
+        m_MethodName: flashlightGrabbed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 471137134}
+        m_TargetAssemblyTypeName: FlashlightOnWaist, Assembly-CSharp
+        m_MethodName: flashlightReleased
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -4389,6 +4463,22 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!114 &471137134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471137130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 532e2d8d14407d84d95f42aaab630748, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  flashlightPos: {fileID: 158735432}
+  theLight: {fileID: 1570807207}
+  flashlightHeld: 0
+  flashlightFirstPickup: 0
 --- !u!1 &473124072
 GameObject:
   m_ObjectHideFlags: 0
@@ -5441,6 +5531,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 517191510}
   m_Mesh: {fileID: 4071277042536747367, guid: 817c3c0367522b141ae0a584ecf903aa, type: 3}
+--- !u!4 &518579858 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6648433502455925119, guid: 4096da79654db004584f040c7a5eac4d, type: 3}
+  m_PrefabInstance: {fileID: 7768260132989226850}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &530308643
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9005,7 +9100,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.58, b: 0.25, a: 1}
-  m_Intensity: 3.9130435
+  m_Intensity: 0.2
   m_Range: 10.435516
   m_SpotAngle: 130
   m_InnerSpotAngle: 65
@@ -9106,7 +9201,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3fdc5f49fd04db39ed4a40abb12933d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorePortalManager
-  portalCam: {fileID: 0}
+  portalCam: {fileID: 233076255}
   portals:
   - {fileID: 2074157217}
   - {fileID: 903020794}
@@ -9851,8 +9946,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.79, b: 0.57, a: 1}
-  m_Intensity: 3
-  m_Range: 4.2
+  m_Intensity: 0.4
+  m_Range: 8
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -10283,7 +10378,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.58, b: 0.25, a: 1}
-  m_Intensity: 3.9130435
+  m_Intensity: 0.2
   m_Range: 10.435516
   m_SpotAngle: 130
   m_InnerSpotAngle: 65
@@ -12631,7 +12726,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.58, b: 0.25, a: 1}
-  m_Intensity: 3.9130435
+  m_Intensity: 0.2
   m_Range: 10.435516
   m_SpotAngle: 130
   m_InnerSpotAngle: 65
@@ -13466,7 +13561,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.58, b: 0.25, a: 1}
-  m_Intensity: 3.9130435
+  m_Intensity: 0.2
   m_Range: 10.435516
   m_SpotAngle: 130
   m_InnerSpotAngle: 65
@@ -14293,7 +14388,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.58, b: 0.25, a: 1}
-  m_Intensity: 3.9130435
+  m_Intensity: 0.2
   m_Range: 10.435516
   m_SpotAngle: 130
   m_InnerSpotAngle: 65
@@ -14510,7 +14605,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.58, b: 0.25, a: 1}
-  m_Intensity: 3.9130435
+  m_Intensity: 0.2
   m_Range: 10.435516
   m_SpotAngle: 130
   m_InnerSpotAngle: 65
@@ -14755,7 +14850,6 @@ GameObject:
   - component: {fileID: 1421252629}
   - component: {fileID: 1421252630}
   - component: {fileID: 1421252631}
-  - component: {fileID: 1421252632}
   m_Layer: 0
   m_Name: SceneManager
   m_TagString: Untagged
@@ -14810,23 +14904,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   spawnTarget: {fileID: 2017763750}
---- !u!114 &1421252632
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1421252627}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0cb9aa70a22847b5925ee5f067c10a9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.XR.CoreUtils::Unity.XR.CoreUtils.XROrigin
-  m_Camera: {fileID: 0}
-  m_OriginBaseGameObject: {fileID: 1421252627}
-  m_CameraFloorOffsetObject: {fileID: 0}
-  m_RequestedTrackingOriginMode: 0
-  m_CameraYOffset: 1.1176
+  xrOrigin: {fileID: 358044252}
 --- !u!1 &1425181611
 GameObject:
   m_ObjectHideFlags: 0
@@ -15333,8 +15411,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.79, b: 0.57, a: 1}
-  m_Intensity: 3
-  m_Range: 4.2
+  m_Intensity: 0.4
+  m_Range: 8
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -17202,8 +17280,8 @@ Light:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 0.8
   m_Range: 20
-  m_SpotAngle: 70.63394
-  m_InnerSpotAngle: 40.208332
+  m_SpotAngle: 50.706676
+  m_InnerSpotAngle: 34.81519
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 1
@@ -20978,6 +21056,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5446151132771340323, guid: 4096da79654db004584f040c7a5eac4d, type: 3}
   m_PrefabInstance: {fileID: 7768260132989226850}
   m_PrefabAsset: {fileID: 0}
+--- !u!20 &1983810692 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 5446151132771340326, guid: 4096da79654db004584f040c7a5eac4d, type: 3}
+  m_PrefabInstance: {fileID: 7768260132989226850}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1984767621
 GameObject:
   m_ObjectHideFlags: 0
@@ -23451,6 +23534,7 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 2137156914}
+  - {fileID: 158735432}
   - {fileID: 7768260132989226850}
   - {fileID: 471137131}
   - {fileID: 1277076984}

@@ -2,13 +2,12 @@ using System.Collections;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 
-[RequireComponent(typeof(XROrigin))]
 public class RecenterVROrigin : MonoBehaviour
 {
     [Tooltip("Empty Transform marking the exact spawn position and forward direction.")]
     public Transform spawnTarget;
 
-    private XROrigin xrOrigin;
+    public XROrigin xrOrigin;
 
     private void Start()
     {

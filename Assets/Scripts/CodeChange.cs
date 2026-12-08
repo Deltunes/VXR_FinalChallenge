@@ -9,7 +9,7 @@ public class CodeChange : MonoBehaviour
     [SerializeField] AudioClip[] buttonSounds;
     private AudioSource buttonSound;
     private int[] codeArr = {0, 0, 0, 0};
-    private int[] correctCode = { 5, 2, 3, 2 };
+    private int[] correctCode = { 6, 2, 4, 2 };
 
     private void Start()
     {
