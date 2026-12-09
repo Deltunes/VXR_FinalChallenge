@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class SwapRooms : MonoBehaviour
@@ -11,9 +12,15 @@ public class SwapRooms : MonoBehaviour
         {
             oldRoom.SetActive(false);
         }
+        StartCoroutine(SpawnNewRooms());
+    }
+
+    IEnumerator SpawnNewRooms()
+    {
         foreach (GameObject newRoom in newRooms)
         {
             newRoom.SetActive(true);
+            yield return new WaitForSeconds(1f);
         }
     }
 }
